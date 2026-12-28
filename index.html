@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summit Results Agency | Sales Rep Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1FA7FF;
+  --purple:#8B5CF6;
+  --ink:#0B1220;
+  --ink2:#151E30;
+  --line:#E4E9F2;
+  --line-dark:#243149;
+  --text:#1B2536;
+  --muted:#5B6880;
+  --bg:#F5F7FB;
+  --white:#fff;
+  --green:#12A66A;
+  --amber:#C4841B;
+  --red:#D6453D;
+  --radius:14px;
+  --sidebar:280px;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+
+/* ---------- LOGO ---------- */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo-mark{width:34px;height:34px;flex:0 0 34px}
+.logo-img{width:34px;height:34px;flex:0 0 34px;object-fit:contain;border-radius:8px}
+.logo-text{font-weight:800;letter-spacing:.10em;font-size:15px;color:#fff;white-space:nowrap}
+.logo-text .ai{color:var(--blue)}
+.logo-sub{font-size:10px;letter-spacing:.16em;color:#8698B5;font-weight:600;text-transform:uppercase;margin-top:1px;white-space:nowrap}
+
+/* ---------- LAYOUT ---------- */
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:var(--sidebar);flex:0 0 var(--sidebar);background:var(--ink);
+  position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column;z-index:60;
+  border-right:1px solid var(--line-dark);
+}
+.sb-head{padding:20px 20px 16px;border-bottom:1px solid var(--line-dark)}
+.sb-nav{flex:1;overflow-y:auto;padding:8px 12px 16px;-webkit-overflow-scrolling:touch}
+.sb-nav::-webkit-scrollbar{width:6px}
+.sb-nav::-webkit-scrollbar-thumb{background:#2A3A57;border-radius:3px}
+.sb-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6B7C99;font-weight:700;padding:12px 10px 5px}
+.navlink{
+  display:flex;align-items:center;gap:11px;padding:7px 12px;border-radius:10px;
+  color:#C3CEE0;text-decoration:none;font-size:14.5px;font-weight:500;line-height:1.35;
+  border:none;background:none;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+  transition:background .13s,color .13s;
+}
+.navlink:hover{background:#18233A;color:#fff}
+.navlink.active{background:linear-gradient(90deg,rgba(31,167,255,.20),rgba(139,92,246,.16));color:#fff;font-weight:650}
+.navlink.active .nav-ico{background:var(--blue);color:#04121F}
+.nav-ico{
+  width:22px;height:22px;flex:0 0 22px;border-radius:6px;background:#1E2B45;color:#8FA6C6;
+  display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;
+}
+.sb-foot{padding:12px 18px 16px;border-top:1px solid var(--line-dark);background:var(--ink)}
+.sb-foot a{display:block;color:#9DB0CC;font-size:12.5px;text-decoration:none;padding:4px 0}
+.sb-foot a:hover{color:#fff}
+
+.main{flex:1;min-width:0;margin-left:var(--sidebar);display:flex;flex-direction:column}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  display:none;position:sticky;top:0;z-index:55;background:var(--ink);
+  align-items:center;gap:12px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));
+  border-bottom:1px solid var(--line-dark);
+}
+.burger{
+  width:42px;height:42px;flex:0 0 42px;border-radius:10px;border:1px solid var(--line-dark);
+  background:#162034;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#fff;border-radius:2px}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.scrim{display:none;position:fixed;inset:0;background:rgba(6,11,20,.6);z-index:58}
+.scrim.open{display:block}
+
+/* ---------- CONTENT ---------- */
+.content{padding:38px 40px 90px;max-width:1080px;width:100%;margin:0 auto;flex:1}
+.page{display:none}
+.page.active{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:800;margin-bottom:8px}
+h1{font-size:33px;line-height:1.18;margin:0 0 10px;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+h2{font-size:21px;line-height:1.3;margin:36px 0 12px;letter-spacing:-.01em;font-weight:750;color:var(--ink)}
+h3{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:var(--ink)}
+p{margin:0 0 13px}
+.lead{font-size:17.5px;color:var(--muted);margin:0 0 24px;max-width:70ch}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin:0 0 18px}
+.card h3:first-child,.card h2:first-child{margin-top:0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 20px;border-radius:11px;background:var(--blue);color:#fff;font-weight:700;
+  text-decoration:none;font-size:15px;border:none;cursor:pointer;font-family:inherit;line-height:1.3;
+  text-align:center;transition:filter .13s,transform .13s;min-height:46px;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.btn.purple{background:var(--purple)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.dark{background:var(--ink)}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:750;letter-spacing:.03em;line-height:1.6}
+.pill.blue{background:rgba(31,167,255,.12);color:#0B6FB0}
+.pill.purple{background:rgba(139,92,246,.13);color:#6733D6}
+.pill.green{background:rgba(18,166,106,.12);color:#0A7A4C}
+.pill.amber{background:rgba(196,132,27,.14);color:#8A5B0C}
+.pill.red{background:rgba(214,69,61,.12);color:#A82C25}
+.pill.grey{background:#EDF1F7;color:#4E5C74}
+
+.note{border-left:3px solid var(--blue);background:#F0F8FF;padding:14px 18px;border-radius:0 10px 10px 0;margin:0 0 18px}
+.note.warn{border-color:var(--amber);background:#FFF8EC}
+.note.stop{border-color:var(--red);background:#FEF3F2}
+.note.good{border-color:var(--green);background:#EFFAF5}
+.note p:last-child{margin-bottom:0}
+.note strong{color:var(--ink)}
+
+/* ---------- HOME ---------- */
+.hero{
+  background:linear-gradient(135deg,#0B1220 0%,#152340 55%,#1B2E52 100%);
+  border-radius:18px;padding:36px 38px;color:#fff;margin-bottom:26px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(31,167,255,.30),transparent 68%);
+}
+.hero-inner{position:relative;z-index:2}
+.hero h1{color:#fff;font-size:32px;margin-bottom:12px}
+.hero p{color:#B9C8E0;max-width:62ch;font-size:16.5px}
+.hero .btnrow{margin-top:22px}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;
+  text-align:left;cursor:pointer;font-family:inherit;box-shadow:var(--shadow);
+  transition:border-color .13s,transform .13s,box-shadow .13s;display:flex;flex-direction:column;gap:6px;
+}
+.tile:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 26px rgba(16,24,40,.10)}
+.tile-num{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.1em}
+.tile-t{font-size:16px;font-weight:750;color:var(--ink);line-height:1.3}
+.tile-d{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.stat-v{font-size:25px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.stat-l{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+
+/* ---------- PIPELINE ---------- */
+.pipe{display:flex;flex-direction:column;gap:0;margin:8px 0 6px}
+.pstage{
+  display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;
+  padding:0 0 4px;position:relative;
+}
+.pstage .rail{position:relative;display:flex;flex-direction:column;align-items:center;align-self:stretch}
+.pdot{
+  width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:800;color:#fff;background:var(--blue);z-index:2;
+}
+.pstage.sdr .pdot{background:var(--blue)}
+.pstage.team .pdot{background:var(--purple)}
+.pstage.close .pdot{background:var(--green)}
+.pline{width:2px;flex:1;background:var(--line);min-height:16px}
+.pstage:last-child .pline{display:none}
+.pbody{padding:3px 0 20px}
+.pt{font-weight:700;color:var(--ink);font-size:15.5px;line-height:1.35}
+.pd{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.zone{
+  display:flex;align-items:center;gap:10px;margin:22px 0 12px;padding:9px 14px;border-radius:10px;
+  font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+}
+.zone.sdr{background:rgba(31,167,255,.10);color:#0B6FB0}
+.zone.team{background:rgba(139,92,246,.10);color:#6733D6}
+.zone.close{background:rgba(18,166,106,.10);color:#0A7A4C}
+
+/* ---------- SCRIPTS ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{
+  padding:10px 16px;border-radius:10px 10px 0 0;border:1px solid transparent;border-bottom:none;
+  background:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:650;color:var(--muted);
+  margin-bottom:-1px;min-height:44px;
+}
+.tab.active{background:#fff;border-color:var(--line);color:var(--ink)}
+.tabpane{display:none}
+.tabpane.active{display:block}
+
+.step{display:grid;grid-template-columns:30px 1fr;gap:14px;margin:0 0 4px}
+.snum{
+  width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:0 0 30px;margin-top:1px;
+}
+.sbody{padding-bottom:22px;min-width:0}
+.sh{font-weight:750;color:var(--ink);font-size:15.5px;margin-bottom:8px}
+.say{
+  background:#fff;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;
+  padding:13px 16px;margin:0 0 10px;font-size:16px;line-height:1.6;color:var(--ink);
+}
+.say.alt{border-left-color:var(--purple)}
+.cue{font-size:13px;color:var(--muted);font-weight:650;margin:0 0 8px}
+.cue.stopcue{color:var(--red);font-weight:750}
+.qlist{list-style:none;padding:0;margin:0 0 10px}
+.qlist li{
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 8px;
+  font-size:15px;color:var(--ink);display:flex;gap:10px;align-items:flex-start;
+}
+.qlist li::before{content:"?";flex:0 0 20px;width:20px;height:20px;border-radius:6px;background:rgba(31,167,255,.14);color:#0B6FB0;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.checkline{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.checkline:last-child{border-bottom:none}
+.checkbox{width:19px;height:19px;flex:0 0 19px;border:2px solid var(--line);border-radius:5px;margin-top:3px}
+
+/* ---------- TABLES ---------- */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#F8FAFD;font-weight:700;color:var(--ink);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+
+/* ---------- PRICING ---------- */
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start}
+.plan>*{width:100%}
+.plan>.pill{width:auto}
+.plan>.note:last-child{margin-top:auto!important}
+.plan.feature{border:2px solid var(--purple)}
+.price{font-size:38px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.price span{font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.featlist{list-style:none;padding:0;margin:16px 0 0}
+.featlist li{padding-left:26px;position:relative;margin:0 0 8px;font-size:14.5px;line-height:1.5}
+.featlist li::before{
+  content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;
+  background:rgba(18,166,106,.14);
+}
+.featlist li::after{
+  content:"";position:absolute;left:5px;top:11px;width:5px;height:8px;border:solid var(--green);
+  border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.hl{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-radius:12px;padding:18px 22px;margin:0 0 18px}
+.hl .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.85}
+.hl .v{font-size:23px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.hl p{color:rgba(255,255,255,.92);margin:6px 0 0;font-size:14.5px}
+
+/* ---------- MISC ---------- */
+.soon{
+  border:2px dashed var(--line);background:#fff;border-radius:var(--radius);
+  padding:44px 26px;text-align:center;color:var(--muted);
+}
+.soon .big{font-size:19px;font-weight:750;color:var(--ink);margin-bottom:6px}
+.linkcard{
+  display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:var(--radius);
+  padding:20px 24px;text-decoration:none;margin:0 0 16px;box-shadow:var(--shadow);flex-wrap:wrap;
+}
+.linkcard .lc-t{font-size:17px;font-weight:750;line-height:1.3}
+.linkcard .lc-d{font-size:13.5px;color:#A7B8D2;line-height:1.5;margin-top:2px}
+.linkcard .lc-go{margin-left:auto;background:var(--blue);color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.linkcard .lc-body{min-width:0;flex:1 1 240px}
+.urlmono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#7D8CA6;word-break:break-all;margin-top:6px;display:block}
+.pagenav{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pagenav button{flex:1 1 200px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1024px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .statrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content{padding:32px 28px 80px}
+}
+@media(max-width:860px){
+  .sidebar{transform:translateX(-100%);transition:transform .22s ease;width:290px;flex-basis:290px}
+  .sidebar.open{transform:none;box-shadow:0 0 50px rgba(0,0,0,.5)}
+  .main{margin-left:0}
+  .topbar{display:flex}
+  .content{padding:22px 16px 72px}
+  h1{font-size:26px}
+  h2{font-size:19px;margin-top:30px}
+  .lead{font-size:16px}
+  .hero{padding:26px 20px;border-radius:14px}
+  .hero h1{font-size:25px}
+  .hero p{font-size:15.5px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .tiles,.statrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{padding:14px 13px}
+  .tile-t{font-size:14.5px}
+  .tile-d{font-size:12.5px}
+  .stat{padding:13px 14px}
+  .stat-v{font-size:21px}
+  .stat-l{font-size:11.5px}
+  .card{padding:18px 16px}
+  .btn{width:100%}
+  .btnrow{gap:10px}
+  .linkcard{padding:18px 16px}
+  .linkcard .lc-go{margin-left:0;width:100%;text-align:center}
+  .step{grid-template-columns:26px 1fr;gap:11px}
+  .snum{width:26px;height:26px;flex:0 0 26px;font-size:12px}
+  .say{font-size:15.5px;padding:12px 14px}
+  .tabs{gap:6px}
+  .tab{flex:1 1 auto;padding:10px 10px;font-size:13.5px;text-align:center}
+  .price{font-size:32px}
+  .pstage{grid-template-columns:30px 1fr;gap:11px}
+  .pdot{width:30px;height:30px;flex:0 0 30px;font-size:11.5px}
+  .pagenav button{flex:1 1 100%}
+}
+@media(max-width:400px){
+  .content{padding:20px 13px 68px}
+  h1{font-size:23px}
+  .hero h1{font-size:22px}
+}
+@media print{.sidebar,.topbar,.pagenav,.scrim{display:none!important}.main{margin-left:0}.page{display:block!important}}
+
+
+/* Summit Results brand: paper, ink, ember, and editorial type */
+:root{
+  --blue:#E2542B;--purple:#C08B52;--ink:#0B1220;--ink2:#131E30;
+  --line:#DED6C6;--line-dark:#243047;--text:#1D2737;--muted:#6B7789;
+  --bg:#F5F1E9;--white:#FFFDF8;--green:#4E7A6B;--amber:#B67A36;
+  --red:#B94D3D;--radius:12px;--sidebar:274px;--shadow:none;
+  --font-body:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+}
+body{font-family:var(--font-body);letter-spacing:-.01em;background:var(--bg);color:var(--text)}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sidebar{background:#F1EBE1;border-right:1px solid #DDD3C3;box-shadow:none}
+.sb-head{padding:20px 22px 17px;border-color:#DDD3C3;min-height:104px;display:flex;align-items:center}
+.logo{display:flex;align-items:center;width:100%;gap:11px}
+.brand-mark{width:38px;height:38px;object-fit:contain;flex:0 0 38px}
+.brand-rule{height:29px;width:1px;background:#B8AD9D;flex:0 0 1px}
+.brand-word{width:155px;height:26px;object-fit:contain;object-position:left center;min-width:0}
+.sb-label{color:#8B8276;font-size:10px;letter-spacing:.19em;margin-top:12px;padding:12px 12px 6px}
+.sb-nav{padding:8px 12px 20px}
+.sb-nav::-webkit-scrollbar-thumb{background:#C8BCAA}
+.navlink{color:#3C4655;border-radius:6px;font-size:13.5px;font-weight:600;padding:9px 11px;gap:12px}
+.navlink:hover{background:#E9DFD1;color:var(--ink)}
+.navlink.active{background:#E8DCCD;color:var(--ink);font-weight:750;box-shadow:inset 3px 0 0 var(--blue)}
+.nav-ico{background:#E3D9CB;color:#5A6472;border-radius:5px}
+.navlink.active .nav-ico{background:var(--blue);color:white}
+.sb-foot{background:#F1EBE1;border-color:#DDD3C3;padding:16px 22px}
+.sb-foot a{color:#566273}.sb-foot a:hover{color:var(--blue)}
+.topbar{background:rgba(245,241,233,.96);border-color:var(--line);backdrop-filter:blur(12px)}
+.burger{background:transparent;border-color:#C8BCAA;color:var(--ink)}
+.burger span,.burger span:before,.burger span:after{background:var(--ink)}
+.content{max-width:1180px;padding:48px 52px 100px}
+.page:not(#page-home).active{max-width:980px}
+.page:not(#page-home)>.eyebrow{display:flex;align-items:center;gap:12px}
+.page:not(#page-home)>.eyebrow:before{content:"";width:24px;height:1px;background:var(--blue)}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:.19em;font-weight:800;margin-bottom:14px}
+h1,h2,h3{color:var(--ink)}
+h1,.page:not(#page-home)>h1{font-family:var(--font-display);font-weight:600;letter-spacing:-.045em}
+.page:not(#page-home)>h1{font-size:clamp(38px,4vw,56px);line-height:1.08;margin-bottom:17px}
+h2{font-family:var(--font-display);font-size:clamp(25px,2.4vw,32px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin:42px 0 16px}
+h3{font-size:17px;letter-spacing:-.025em}
+.lead{font-size:18px;line-height:1.63;color:#5D6571;max-width:66ch;margin-bottom:30px}
+.card,.plan,.stat,.tile{border:1px solid var(--line);box-shadow:none;background:var(--white)}
+.card{padding:27px 29px;border-radius:12px}
+.card h3{font-size:17px}
+.note{background:#F0E7DA;border:1px solid #E6D9C8;border-left:3px solid var(--blue);border-radius:0 8px 8px 0}
+.note.warn{background:#FBF0DF;border-color:#EAD3AE;border-left-color:var(--amber)}
+.note.good{background:#E8F0E9;border-color:#C8DBCB;border-left-color:var(--green)}
+.note.stop{background:#FAE9E4;border-color:#E8C7BD;border-left-color:var(--red)}
+.btn{background:var(--blue);color:#fff;border-radius:6px;box-shadow:0 8px 18px rgba(226,84,43,.16);font-size:14px;font-weight:750;padding:13px 20px;min-height:46px}
+.btn:hover{filter:brightness(.94)}
+.btn.purple{background:var(--ink);box-shadow:none}
+.btn.dark{background:var(--ink);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #BFC0BE;box-shadow:none}
+.btn.ghost:hover{background:#EBE5D9}
+.pill{border-radius:4px;text-transform:uppercase;letter-spacing:.07em;font-size:10px}
+.pill.blue{background:#FCEAE2;color:#B84825}
+.pill.purple{background:#F2E9DC;color:#966234}
+.pill.green{background:#E7EFE8;color:#416E60}
+.pill.amber{background:#F6EAD6;color:#9A6728}
+.pill.red{background:#F7E5DF;color:#A94435}
+.pill.grey{background:#EBE5D9;color:#566273}
+.hero{background:#0B1220;border:1px solid #253046;border-radius:18px;min-height:365px;padding:45px 48px;display:flex;align-items:center;margin-bottom:24px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-60% -20% -50% 30%;background:repeating-radial-gradient(ellipse at 48% 48%,transparent 0 45px,rgba(226,233,240,.07) 46px 47px,transparent 48px 87px);transform:rotate(-12deg);pointer-events:none;z-index:0}
+.hero:after{content:"";position:absolute;right:-130px;bottom:-180px;top:auto;width:500px;height:500px;background:radial-gradient(circle,rgba(226,84,43,.12),transparent 68%);pointer-events:none;z-index:0}
+.hero-inner{max-width:680px}
+.hero .eyebrow{color:#F07A52!important}
+.hero h1{font-family:var(--font-display);font-size:clamp(40px,4.2vw,60px);font-weight:600;letter-spacing:-.055em;line-height:1.07;color:#F5F1E9;max-width:650px}
+.hero p{font-size:17px;color:#B9C1CE;max-width:58ch;line-height:1.65}
+.hero .btnrow{margin-top:24px}
+.hero .btn.ghost,.hero .btn.purple{background:transparent;color:#F5F1E9;border:1px solid #4B5566;box-shadow:none}
+.statrow{gap:0;margin-bottom:38px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.stat{border:0;border-right:1px solid var(--line);border-radius:0;padding:22px 20px;background:transparent}
+.stat:last-child{border-right:0}
+.stat-v{font-family:var(--font-display);font-size:30px;font-weight:600;letter-spacing:-.045em}
+.stat-l{font-size:11.5px;color:#6B7789;line-height:1.45;margin-top:5px}
+.tiles{gap:12px}
+.tile{min-height:132px;border-radius:10px;padding:20px}
+.tile:hover{border-color:#D0876B;box-shadow:0 12px 24px rgba(11,18,32,.05)}
+.tile-num{color:var(--blue);font-size:10px}
+.tile-t{font-size:16px;font-weight:750}
+.tile-d{font-size:13px}
+.linkcard{background:var(--ink);border:1px solid #2B3445;border-radius:10px;box-shadow:none}
+.linkcard .lc-d{color:#AAB3C0}
+.linkcard .lc-go{background:var(--blue);border-radius:6px}
+.say{background:#FFFDF8;border-color:var(--line);border-left:3px solid var(--blue);border-radius:0 8px 8px 0}
+.say.alt{border-left-color:var(--purple)}
+.snum{background:var(--ink);border-radius:5px}
+.qlist li{background:var(--white);border-color:var(--line);border-radius:8px}
+.qlist li:before{background:#FCEAE2;color:#B84825}
+.tab.active{border-top:3px solid var(--blue);color:var(--ink)}
+.tab{border-radius:6px 6px 0 0}
+.plan{border-radius:12px;padding:26px}
+.plan.feature{background:var(--ink);border:1px solid #293247;box-shadow:none;color:#E7E9ED}
+.plan.feature .price,.plan.feature h3{color:#F5F1E9}
+.plan.feature p,.plan.feature li{color:#C5CCD6}
+.plan.feature .price span{color:#B7BECA}
+.plan.feature .pill.purple{background:rgba(226,84,43,.19);color:#F5906F}
+.plan.feature .btn{background:var(--blue)}
+.price,.pricing-grid .price{font-family:var(--font-display);font-size:39px;font-weight:600}
+.featlist li:before{background:#E7EFE8}
+.plan.feature .featlist li:before{background:#243C3B}
+.plan.feature .featlist li:after{border-color:#70C49F}
+.hl{background:var(--ink);border-radius:10px}
+.hl .v{font-family:var(--font-display);font-size:26px;font-weight:600}
+.pdot,.pstage.sdr .pdot{background:var(--blue)}
+.pstage.team .pdot{background:var(--purple)}
+.pstage.close .pdot{background:var(--green)}
+.zone.sdr{background:#FCEAE2;color:#B84825}
+.zone.team{background:#F2E9DC;color:#966234}
+.zone.close{background:#E7EFE8;color:#416E60}
+.roi-fields input,.roi-fields select{background:#FFFDF8;border-color:var(--line);border-radius:6px}
+.roi-results>div{background:#F6F0E7;border-color:var(--line);border-radius:8px}
+.roi-results strong{font-family:var(--font-display);font-size:25px;font-weight:600}
+.text-nav{color:var(--blue)}
+@media(max-width:1050px){.pricing-grid{grid-template-columns:1fr 1fr}.pricing-grid .plan.feature{grid-column:span 2;grid-row:1}}
+@media(max-width:860px){
+ .sidebar{background:#F1EBE1}.content{padding:28px 18px 76px}.topbar{padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top))}
+ .topbar .brand-mark{width:30px;height:30px;flex-basis:30px}.topbar .brand-word{width:140px;height:25px}
+ .hero{min-height:auto;padding:34px 27px}.hero h1{font-size:clamp(35px,8vw,48px)}
+ .page:not(#page-home)>h1{font-size:clamp(36px,7vw,48px)}
+ .statrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:125px}
+ .card{padding:21px}.pricing-grid{grid-template-columns:1fr}.pricing-grid .plan.feature{grid-column:auto;grid-row:auto}
+}
+@media(max-width:480px){
+ .tiles{grid-template-columns:1fr}.tile{min-height:0}
+ .hero{padding:29px 21px}.hero h1{font-size:36px}
+ .page:not(#page-home)>h1{font-size:37px}
+ .pricing-grid .price{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.content{max-width:none;padding:10px}.page{break-before:page}.page:first-child{break-before:auto}.hero{print-color-adjust:exact}}
+/* Revenue opportunity tool */
+.roi-intro{max-width:70ch;color:#566273;font-size:16px;margin-bottom:18px}
+.roi-card{background:#0B1220;border:1px solid #293247;border-radius:16px;overflow:hidden;color:#F5F1E9;margin:0 0 22px;box-shadow:0 20px 40px rgba(11,18,32,.10)}
+.roi-head{padding:29px 32px 16px;display:flex;justify-content:space-between;gap:22px;align-items:start}
+.roi-kicker{display:block;color:#F07A52;font-size:10px;letter-spacing:.2em;font-weight:800;margin-bottom:9px}
+.roi-head h3{font-family:var(--font-display);font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.12;color:#F5F1E9;margin:0 0 7px}
+.roi-head p{color:#9EA8B7;font-size:14px;margin:0}
+.roi-fee{border:1px solid #354056;border-radius:8px;padding:11px 14px;min-width:132px;text-align:right;white-space:nowrap}
+.roi-fee small{display:block;color:#9EA8B7;font-size:9px;letter-spacing:.13em;font-weight:800}
+.roi-fee strong{font-family:var(--font-display);font-size:25px;font-weight:600;color:#F5F1E9}
+.roi-fee span{font-size:12px;color:#9EA8B7}
+.roi-fields{display:grid;grid-template-columns:1fr .85fr 1.15fr;gap:12px;padding:16px 32px 30px;margin:0}
+.roi-fields label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#A7B0BF}
+.roi-fields input,.roi-fields select{display:block;width:100%;margin-top:9px;padding:13px 14px;border:1px solid #3A465B;border-radius:7px;background:#1B2639;color:#F5F1E9;font:600 16px var(--font-body);min-height:49px}
+.roi-fields input::placeholder{color:#8F9AAB;opacity:1}
+.roi-fields input:focus,.roi-fields select:focus{outline:2px solid #E2542B;outline-offset:1px}
+.roi-output{background:#131E30;border-top:1px solid #354056;padding:27px 32px 29px}
+.roi-prompt{color:#AAB4C1;font-size:14px;margin:0 0 14px}
+.roi-prompt[hidden],.roi-error[hidden]{display:none}
+.roi-error{color:#FFC4B4;font-size:13px;font-weight:700;margin:0 0 14px}
+.roi-primary{padding:0 0 23px;border-bottom:1px solid #354056}
+.roi-primary span{display:block;color:#F07A52;font-size:10px;letter-spacing:.17em;font-weight:800}
+.roi-primary strong{display:block;color:#F5F1E9;font-family:var(--font-display);font-size:clamp(37px,4.5vw,54px);font-weight:600;letter-spacing:-.045em;line-height:1.18;margin:6px 0}
+.roi-primary small{font-size:12px;color:#9EA8B7}
+.roi-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:22px 0}
+.roi-results>div{padding:0 18px;border:0;border-right:1px solid #354056;border-radius:0;background:transparent}
+.roi-results>div:first-child{padding-left:0}
+.roi-results>div:last-child{border-right:0;padding-right:0}
+.roi-results span{display:block;color:#9EA8B7;font-size:12px;line-height:1.4}
+.roi-results strong{display:block;color:#F5F1E9;font-family:var(--font-display);font-size:25px;font-weight:600;line-height:1.25;margin-top:7px;overflow-wrap:anywhere}
+.roi-break{background:#223348;border-left:3px solid #E2542B;border-radius:0 7px 7px 0;padding:14px 17px}
+.roi-break span{display:block;color:#F07A52;font-size:10px;letter-spacing:.16em;font-weight:800;margin-bottom:5px}
+.roi-break p{color:#EBEDF0;font-size:14px;line-height:1.55;margin:0}
+.roi-foot{padding:16px 32px 20px;color:#9EA8B7;font-size:11.5px;line-height:1.6;border-top:1px solid #293247}
+.payment-btn{display:inline-flex;margin-top:16px;font-size:13px;text-align:center}
+.text-nav{padding:0;border:0;background:none;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){
+ .roi-head{padding:23px 20px 11px;flex-direction:column}
+ .roi-fee{text-align:left}
+ .roi-fields{grid-template-columns:1fr;padding:12px 20px 24px}
+ .roi-output{padding:23px 20px}
+ .roi-results{grid-template-columns:1fr;gap:16px}
+ .roi-results>div,.roi-results>div:first-child,.roi-results>div:last-child{padding:0 0 15px;border-right:0;border-bottom:1px solid #354056}
+ .roi-results>div:last-child{border-bottom:0;padding-bottom:0}
+ .roi-foot{padding:15px 20px}
+}
+
+/* ---------- FULL-CYCLE SALES HUB ---------- */
+.sales-hero{min-height:390px}
+.deal-principle{display:grid;grid-template-columns:135px 1fr;gap:22px;align-items:start;background:#FFFDF8;border:1px solid var(--line);border-left:4px solid var(--blue);padding:22px 24px;border-radius:0 12px 12px 0;margin:0 0 34px}
+.deal-principle.compact{margin:26px 0 0}
+.deal-principle strong{font-family:var(--font-display);font-size:22px;line-height:1.25;color:var(--ink);font-weight:600}
+.deal-principle p{margin:6px 0 0;color:var(--muted)}
+.deal-kicker{font-size:9.5px;letter-spacing:.17em;font-weight:800;color:var(--blue);padding-top:5px}
+.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 36px}
+.phase-card{background:var(--ink);border:1px solid #2B3445;border-radius:12px;padding:24px;text-align:left;color:#fff;cursor:pointer;font-family:inherit;transition:transform .15s,border-color .15s}
+.phase-card:hover{transform:translateY(-2px);border-color:#E2542B}
+.phase-card strong{display:block;font-family:var(--font-display);font-size:24px;font-weight:600;color:#F5F1E9;margin:16px 0 8px}
+.phase-card p{color:#AAB3C0;font-size:13.5px;line-height:1.55;margin:0}
+.phase-no{font-size:10px;font-weight:800;color:#F07A52;letter-spacing:.15em}
+.phase-tag{float:right;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#AAB3C0}
+.priority-stack,.discount-flow{display:grid;gap:10px;margin:0 0 24px}
+.priority-stack>div,.discount-flow>div{display:grid;grid-template-columns:38px 155px 1fr;gap:14px;align-items:center;background:#FFFDF8;border:1px solid var(--line);border-radius:10px;padding:15px 18px}
+.priority-stack span,.discount-flow span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);color:white;font-size:11px;font-weight:800}
+.priority-stack strong,.discount-flow strong{color:var(--ink)}
+.priority-stack p,.discount-flow p{margin:0;color:var(--muted);font-size:13.5px}
+.process-strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FFFDF8;margin:0 0 34px}
+.process-strip>div{padding:17px 14px;border-right:1px solid var(--line)}
+.process-strip>div:last-child{border-right:0}
+.process-strip span{display:block;color:var(--blue);font-size:9px;font-weight:800;letter-spacing:.14em}
+.process-strip strong{display:block;color:var(--ink);font-size:13.5px;margin:5px 0 1px}
+.process-strip small{color:var(--muted);font-size:11px}
+.integration-card{padding:24px}
+.integration-row{display:flex;flex-wrap:wrap;gap:8px}
+.integration-row span{padding:8px 12px;border:1px solid var(--line);background:#F5F1E9;border-radius:999px;color:var(--ink);font-size:12px;font-weight:750}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FFFDF8}
+.value-card{padding:24px;border-right:1px solid var(--line)}
+.value-card:last-child{border-right:0}
+.value-card span{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-weight:800}
+.value-card strong{display:block;font-family:var(--font-display);font-size:31px;line-height:1.1;margin:8px 0;color:var(--ink);font-weight:600}
+.value-card p{font-size:12.5px;color:var(--muted);margin:0}
+.fineprint{font-size:12px;color:var(--muted);margin-top:9px}
+.conversation-path{position:relative;margin:8px 0 26px}
+.conv-step{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;margin-bottom:10px}
+.conv-step>span{width:34px;height:34px;border-radius:8px;background:var(--ink);color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.conv-step>div{background:#FFFDF8;border:1px solid var(--line);border-radius:10px;padding:15px 18px}
+.conv-step strong{display:block;color:var(--ink);margin-bottom:5px}
+.conv-step p{margin:0 0 6px;color:#4D5869}
+.conv-step p:last-child{margin-bottom:0}
+.objection-framework{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 32px}
+.objection-framework>div{background:var(--ink);border-radius:9px;padding:15px 13px;color:white}
+.objection-framework span{color:#F07A52;font-size:9px;font-weight:800}
+.objection-framework strong{display:block;font-size:12.5px;margin:5px 0;color:#F5F1E9}
+.objection-framework p{font-size:11px;color:#AAB3C0;margin:0}
+.objection-card{background:#FFFDF8;border:1px solid var(--line);border-radius:12px;padding:23px 24px;margin:0 0 18px}
+.objection-card.featured{border-left:4px solid var(--blue);border-radius:0 12px 12px 0}
+.objection-card .say:last-child{margin-bottom:0}
+.demo-card{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.demo-card>div{max-width:620px}
+.onboard-roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 34px}
+.onboard-roadmap>div{background:#FFFDF8;border:1px solid var(--line);border-radius:11px;padding:20px}
+.onboard-roadmap span{font-size:9px;color:var(--blue);font-weight:800;letter-spacing:.15em}
+.onboard-roadmap strong{display:block;font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--ink);margin:7px 0}
+.onboard-roadmap p{font-size:12.5px;color:var(--muted);margin:0}
+@media(max-width:900px){
+ .phase-grid{grid-template-columns:1fr}
+ .process-strip{grid-template-columns:repeat(3,1fr)}
+ .process-strip>div:nth-child(3){border-right:0}
+ .process-strip>div:nth-child(-n+3){border-bottom:1px solid var(--line)}
+ .objection-framework{grid-template-columns:repeat(3,1fr)}
+ .value-grid{grid-template-columns:1fr}
+ .value-card{border-right:0;border-bottom:1px solid var(--line)}
+ .value-card:last-child{border-bottom:0}
+ .onboard-roadmap{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .deal-principle{grid-template-columns:1fr;gap:8px}
+ .priority-stack>div,.discount-flow>div{grid-template-columns:36px 1fr;gap:10px}
+ .priority-stack p,.discount-flow p{grid-column:2}
+ .process-strip{grid-template-columns:repeat(2,1fr)}
+ .process-strip>div{border-bottom:1px solid var(--line)}
+ .process-strip>div:nth-child(2n){border-right:0}
+ .process-strip>div:nth-last-child(-n+2){border-bottom:0}
+ .objection-framework{grid-template-columns:1fr 1fr}
+ .demo-card{align-items:flex-start;flex-direction:column}
+ .onboard-roadmap{grid-template-columns:1fr}
+}
+
+
+.sales-modal{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:22px}
+.sales-modal.open{display:flex}
+.sales-modal-backdrop{position:absolute;inset:0;background:rgba(11,18,32,.72);backdrop-filter:blur(4px)}
+.sales-modal-panel{position:relative;z-index:1;width:min(920px,100%);max-height:calc(100vh - 44px);overflow:auto;background:#FFFDF8;border:1px solid #D9CDBC;border-radius:16px;box-shadow:0 30px 90px rgba(11,18,32,.3)}
+.sales-modal-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;padding:28px 30px 20px;border-bottom:1px solid var(--line)}
+.sales-modal-head h2{margin:4px 0 7px;font-size:30px}
+.sales-modal-head p{margin:0;color:var(--muted);font-size:14px}
+.modal-x{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid var(--line);background:#F5F1E9;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.sales-modal-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:22px 30px}
+.sales-modal-fields label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6B7789;font-weight:800}
+.sales-modal-fields input,.sales-modal-fields select{display:block;width:100%;margin-top:8px;padding:12px 13px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:650 15px var(--font-body);min-height:47px}
+.percent-input{position:relative}.percent-input span{position:absolute;right:13px;bottom:11px;color:var(--muted);font-weight:800}.percent-input input{padding-right:34px}
+.sales-modal-results{background:var(--ink);color:#fff;padding:27px 30px}
+.modal-primary{padding-bottom:21px;border-bottom:1px solid #354056}
+.modal-primary span,.modal-talk-track span{display:block;color:#F07A52;font-size:9px;letter-spacing:.16em;font-weight:800}
+.modal-primary strong{display:block;font-family:var(--font-display);font-weight:600;font-size:45px;letter-spacing:-.04em;line-height:1.15;margin:6px 0;color:#F5F1E9}
+.modal-primary small{color:#9EA8B7}
+.modal-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0}
+.modal-result-grid>div{padding:13px 18px;border-right:1px solid #354056;border-bottom:1px solid #354056}
+.modal-result-grid>div:nth-child(3n){border-right:0}.modal-result-grid>div:nth-last-child(-n+3){border-bottom:0}
+.modal-result-grid span{display:block;color:#9EA8B7;font-size:11px}
+.modal-result-grid strong{display:block;color:#F5F1E9;font-family:var(--font-display);font-size:23px;font-weight:600;margin-top:5px}
+.modal-talk-track{background:#223348;border-left:3px solid var(--blue);padding:15px 17px;border-radius:0 8px 8px 0}
+.modal-talk-track p{margin:5px 0 0;color:#EEF0F3;font-size:14px;line-height:1.55}
+.sales-modal-foot{padding:14px 30px 18px;color:#7A8492;font-size:11px}
+@media(max-width:760px){.sales-modal{padding:10px}.sales-modal-panel{max-height:calc(100vh - 20px)}.sales-modal-head{padding:22px 18px 16px}.sales-modal-head h2{font-size:25px}.sales-modal-fields{grid-template-columns:1fr 1fr;padding:18px}.sales-modal-results{padding:22px 18px}.modal-result-grid{grid-template-columns:1fr 1fr}.modal-result-grid>div{border-right:1px solid #354056!important;border-bottom:1px solid #354056!important}.modal-result-grid>div:nth-child(2n){border-right:0!important}.modal-result-grid>div:nth-last-child(-n+2){border-bottom:0!important}}
+@media(max-width:460px){.sales-modal-fields,.modal-result-grid{grid-template-columns:1fr}.modal-result-grid>div{border-right:0!important}.modal-result-grid>div:nth-last-child(2){border-bottom:1px solid #354056!important}.modal-primary strong{font-size:36px}}
+
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:14px}.report-grid label,.report-wide{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;margin-bottom:14px}.report-grid input,.report-grid select,.report-wide textarea{border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;width:100%;background:#fff;color:var(--text)}.report-grid input:focus,.report-grid select:focus,.report-wide textarea:focus{outline:2px solid var(--blue);outline-offset:1px}.report-help{font-size:13px;color:var(--muted)}.report-status{margin-top:12px;font-weight:700}.report-status.error{color:var(--red)}.report-status.success{color:var(--green)}@media(max-width:620px){.report-grid{grid-template-columns:1fr}}
+#low-dials-reason-wrap[hidden],#low-appointments-reason-wrap[hidden]{display:none!important}
+
+/* Daily report confirmation */
+.report-confirm-overlay[hidden]{display:none!important}
+.report-confirm-overlay{position:fixed;inset:0;z-index:210;background:rgba(6,11,20,.64);display:flex;align-items:center;justify-content:center;padding:20px}
+.report-confirm-card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 80px rgba(6,11,20,.28);padding:30px;text-align:center}
+.report-confirm-icon{width:58px;height:58px;background:#E9FAF2;color:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 15px;font-size:30px;font-weight:800}
+.report-confirm-card h2{margin:0 0 7px;font-size:23px}
+.report-confirm-card p{color:var(--muted);margin:0 0 23px}
+.report-confirm-card .btn{width:100%}
+.talk{margin:10px 0 14px;border-left:3px solid #7f6ab0;padding:12px 16px;background:#f6f4f9;border-radius:0 8px 8px 0;font-size:16px;line-height:1.55;color:var(--ink)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.card details{padding:9px 0;border-bottom:1px solid var(--line)}.card details:last-child{border-bottom:0}.card summary{cursor:pointer;font-weight:650}.card .btn{margin-bottom:6px}.card h3{margin-top:18px}.card p:last-child{margin-bottom:0}.navlink{padding:11px 12px}.card .g2{gap:16px} @media(max-width:600px){.actions>.btn{width:100%}.talk{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <a class="logo" href="#home" data-go="home">
+        <!-- Summit Results brand -->
+        <img class="brand-mark" src="https://summitresultsagency.com/assets/img/mark-dark.png" alt="" width="585" height="240"><span class="brand-rule" aria-hidden="true"></span><img class="brand-word" src="https://summitresultsagency.com/assets/img/word-dark.png" alt="Summit Results" width="1380" height="118">
+
+      </a>
+    </div>
+
+
+    <nav class="sb-nav" id="navlist"><div class="sb-label">Sales Rep Playbook</div><button class="navlink active" data-go="home">Home</button>
+<button class="navlink" data-go="scripts">Cold Call Script</button>
+<button class="navlink" data-go="close">Demo & Close</button>
+<button class="navlink" data-go="booking">Set an Appointment</button>
+<button class="navlink" data-go="product">AI Receptionist</button>
+<button class="navlink" data-go="pricing">Pricing & Offers</button>
+<button class="navlink" data-go="followup">Follow-Ups</button>
+<button class="navlink" data-go="activity">Daily Activity Form</button></nav>
+
+
+    <div class="sb-foot">
+      <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8B8276;font-weight:800">Summit Results Agency</div>
+      <div style="font-size:13px;color:#3C4655;margin-top:4px;font-weight:700">Connect. Demo. Close.</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <a class="logo" href="#home" data-go="home">
+        <img class="brand-mark" src="https://summitresultsagency.com/assets/img/mark-dark.png" alt="" width="585" height="240"><span class="brand-rule" aria-hidden="true"></span><img class="brand-word" src="https://summitresultsagency.com/assets/img/word-dark.png" alt="Summit Results" width="1380" height="118">
+
+      </a>
+    </header>
+
+
+    <main class="content" id="content">
+<section class="page active" id="page-home"><h1>Sales Rep Playbook</h1><p class="lead">Use this during calls. Close directly when possible; book a qualified custom demo when it makes more sense.</p><div class="hl"><div class="k">December 28–31, 2026</div><div class="v">Build your pipeline. Close 1–2 new clients.</div><p>Start calling today. Prioritize interested prospects and follow-ups.</p></div><div class="card"><h2 style="margin-top:0">Start today</h2><ol><li>Log into the CRM and test the multi-line dialer. Confirm assigned leads and dispositions with Ace.</li><li>Try the AI receptionist demo yourself; practice the opener and closing question.</li><li>Start calling. Use the script as a guide, not a checklist.</li><li>Follow up with interested leads. Ask Ace for warm Georgia prospects and approved in-person opportunities.</li><li>Update the CRM and submit your daily activity report.</li></ol><div class="actions"><button class="btn ghost" data-go="scripts">Start cold calling</button> <a class="btn" href="https://summitresultsagency.com/ai-receptionist" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a> <button class="btn ghost" data-go="activity">Daily activity</button></div></div><div class="card"><h2 style="margin-top:0">Sales paths</h2><div class="g2"><div><h3>Close directly (preferred)</h3><p>Interest → live demo → setup preference → price → close or trial.</p><button class="btn ghost" data-go="close">Demo & Close</button></div><div><h3>Set an appointment</h3><p>Interest → qualify → custom demo → team booking → confirm.</p><button class="btn ghost" data-go="booking">Appointment Setting</button></div></div></div><div class="card"><h2 style="margin-top:0">Daily priorities</h2><ul><li>Make consistent outbound calls with the multi-line dialer; respect local calling hours and opt-out requests.</li><li>Move interested prospects toward a decision. Set the next step and time in the CRM; follow up as promised.</li><li>Review outcomes and blockers with Ace. The existing daily report retains its 200 dials, 3 qualified appointments and 3 weekly sales benchmarks; record actual activity, including time spent closing.</li></ul></div></section><section class="page" id="page-scripts"><h1>Cold Call Script</h1><p class="lead">A flexible framework. Ask one or two questions, then get to the demo. Skip anything the prospect has already answered.</p><div class="card"><h2 style="margin-top:0">1. Reach the decision maker</h2><blockquote class="talk">“Hey, is this [Business Name]? This is [Your Name] with Summit Results Agency. Are you the owner?”</blockquote><p>If not, ask who handles decisions about incoming calls and when you can reach them.</p></div><div class="card"><h2 style="margin-top:0">2. Open the conversation</h2><blockquote class="talk">“The reason I'm calling is we're helping [industry] businesses make sure customer calls don't get lost when everyone's busy or the office is closed. When you can't get to the phone, do calls ever go to voicemail?”</blockquote><details><summary>Alternative: permission-based opener</summary><blockquote class="talk">“I'll be honest, this is a cold call. We're helping businesses catch calls they might miss when they're busy or closed. Do you have 30 seconds?”</blockquote></details></div><div class="card"><h2 style="margin-top:0">3. Find the gap</h2><blockquote class="talk">“Roughly how many calls do you think you miss on a normal day or week?”</blockquote><p>Optional, if relevant: “Do people usually leave a message, or is it hit or miss?” If they already use an answering service, ask what they would change about it. Don't interrogate them.</p></div><div class="card"><h2 style="margin-top:0">4. Explain and demonstrate</h2><blockquote class="talk">“Got it. That's actually why I'm calling. We build AI receptionists that answer when you can't, answer customers' questions, collect their information, and can book appointments. I can show you how it works right now. Do you have a minute?”</blockquote><div class="actions"><a class="btn" href="https://summitresultsagency.com/ai-receptionist" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a> <button class="btn ghost" data-go="close">Continue to demo & close</button></div><p>If they can't test it now but are interested, offer a custom demo and set a qualified appointment.</p><button class="btn ghost" data-go="booking">Set an appointment</button></div><div class="card"><h2 style="margin-top:0">If they ask what it costs</h2><p>For a direct sale, standard pricing is <strong>$397/month</strong>. If booking for the team, frame it as a few hundred dollars per month and qualify willingness to proceed.</p><button class="btn ghost" data-go="pricing">Pricing & offers</button></div></section><section class="page" id="page-close"><h1>Demo & Close</h1><p class="lead">Lead the conversation, let them try the product, and ask for the sale.</p><div class="card"><h2 style="margin-top:0">1. If this is a booked demo</h2><blockquote class="talk">“Hey [Name], this is [Your Name] with Summit Results. We had a call to go over an AI receptionist. Does that ring a bell?”</blockquote><p>Recap their situation from the CRM. Ask only what you still need to know: how calls are handled today, what they need the AI to do, or an average job value if ROI matters.</p></div><div class="card"><h2 style="margin-top:0">2. Let them hear it</h2><p><strong>Custom demo:</strong> use the team's custom demo number. Let them call as a customer and try a realistic scenario.</p><p><strong>Generic demo:</strong> with permission, use their phone number on the live demo page to trigger an AI callback. Put them on hold if needed, then reconnect.</p><a class="btn" href="https://summitresultsagency.com/ai-receptionist" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a><blockquote class="talk">“What did you think? Is there anything you'd want it to do differently for your business?”</blockquote></div><div class="card"><h2 style="margin-top:0">3. Make it specific to their business</h2><blockquote class="talk">“Would you want us to answer all your calls, or just the calls you'd otherwise miss?”</blockquote><blockquote class="talk">“Would you want it to book appointments or just take down the customer's information?”</blockquote><p>Ask only what's relevant: calendar, email/text notifications, urgent transfers. The onboarding form handles the details. They keep their existing number; the team confirms forwarding and calendar compatibility.</p></div><div class="card"><h2 style="margin-top:0">4. Present pricing and ask</h2><blockquote class="talk">“It's $397 a month, including the custom setup, unlimited calls, and ongoing changes. There's no setup fee or contract; it's month to month.”</blockquote><blockquote class="talk">“Based on what we've gone over, do you want to get this set up for your business?”</blockquote><p>Pause. Answer the real concern, then ask again if appropriate. If price or uncertainty is the blocker, use the approved pricing or trial path.</p><button class="btn ghost" data-go="pricing">Pricing & trial options</button></div><div class="card"><h2 style="margin-top:0">5. Complete the sale</h2><ol><li>Send the agreed payment link and confirm payment or approved trial enrollment.</li><li>Send the client onboarding form and confirm completion.</li><li>Record the exact terms, setup preferences and next step in the CRM; hand off to the team.</li></ol><a class="btn" href="https://api.leadconnectorhq.com/widget/form/vtiVEEPSVgQay41X0PVf" target="_blank" rel="noopener noreferrer">Client Onboarding Form ↗</a><p>Target build: within 24 hours after payment/enrollment and onboarding. Typical launch in 2–3 days, depending on testing, forwarding and client availability. For trials, agree on start, billing and cancellation terms before enrollment.</p></div></section><section class="page" id="page-booking"><h1>Set an Appointment</h1><p class="lead">Use this when a prospect is interested but cannot complete the demo or close on the current call.</p><div class="card"><h2 style="margin-top:0">Offer a custom demo</h2><blockquote class="talk">“What we can do is put together a quick demo specifically for [Business Name], so you can hear exactly what your customers would hear. Would you be open to that?”</blockquote></div><div class="card"><h2 style="margin-top:0">Qualify before booking</h2><p>Confirm a real call-handling need from the conversation. Ask:</p><blockquote class="talk">“Would you be the one making the decision on something like this, or should we include someone else?”</blockquote><blockquote class="talk">“Just so you know, the pricing is going to be a few hundred dollars per month. If you like the demo, the pricing makes sense, and it's everything you need, would you be in a position to move forward?”</blockquote><p>Confirm the decision maker can attend, the price range is realistic, and they're open to moving forward if it fits. Otherwise follow up rather than counting it as qualified.</p></div><div class="card"><h2 style="margin-top:0">Book and confirm</h2><blockquote class="talk">“We can do Google Meet or a phone call. Which works better for you? Would [day/time] or [other available time] work?”</blockquote><a class="btn" href="https://cal.com/summit-results/ai-receptionist-website" target="_blank" rel="noopener noreferrer">Open Team Booking Calendar ↗</a><ul><li>Book while speaking with them. Confirm time zone, email, phone, format, and decision maker.</li><li>Tell them the team will prepare a custom demo. Ask them to let you know if plans change.</li><li>Save the need, decision maker, price response, and context in the CRM. Notify Ace or the assigned closer.</li><li>Confirm about one hour before the appointment. Do not mark it confirmed without a response.</li></ul></div><div class="card"><h2 style="margin-top:0">Confirmation text</h2><blockquote class="talk">“Hey [Name], it's [Your Name] with Summit Results. Just confirming we're still on for [time] today. We've got your custom demo ready. Let me know if anything changed.”</blockquote></div></section><section class="page" id="page-product"><h1>AI Receptionist</h1><p class="lead">Sell the relevant outcome, not every feature.</p><div class="card"><h2 style="margin-top:0">What it does</h2><ul><li>Answers 24/7, including simultaneous calls, and handles common questions.</li><li>Captures customer details and can book appointments on supported calendars.</li><li>Routes or transfers calls based on the business's instructions and sends email or text notifications.</li><li>Works with their existing number through call forwarding. It can handle all incoming calls or just missed calls.</li><li>Custom setup and ongoing adjustments are included in the standard unlimited plan.</li></ul><a class="btn" href="https://summitresultsagency.com/ai-receptionist" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a></div><div class="card"><h2 style="margin-top:0">Questions worth asking</h2><blockquote class="talk">“Would you want us to answer all your calls, or just the calls you'd otherwise miss?”</blockquote><blockquote class="talk">“Would you want it to schedule appointments, or just capture the customer's information?”</blockquote><p>If needed, ask whether they use Google, Outlook, Apple or HubSpot; the team confirms each calendar and any other integration. Discuss urgent transfers and notification preferences if relevant.</p></div><div class="card"><h2 style="margin-top:0">Common questions</h2><details><summary>Do I keep my business number?</summary><p>Yes. The team sets up call forwarding with the existing provider.</p></details><details><summary>Can it transfer to different employees?</summary><p>Yes, if configured. Transfers can also be disabled.</p></details><details><summary>What is the setup time?</summary><p>Target build within 24 hours after enrollment and onboarding, with typical launch in 2–3 days depending on testing and availability.</p></details><details><summary>What about changes, fees or contracts?</summary><p>Standard $397/month includes unlimited calls, ongoing changes, and no setup fee. Month to month.</p></details></div></section><section class="page" id="page-pricing"><h1>Pricing & Offers</h1><p class="lead">Start at standard pricing. Do not negotiate against yourself.</p><div class="card"><h2 style="margin-top:0">AI Receptionist — $397/month</h2><p>24/7 answering, unlimited calls and simultaneous handling, custom setup, scheduling, lead capture, routing, and ongoing changes. No setup fee; month to month.</p><a class="btn" href="https://link.fastpaydirect.com/payment-link/6a4e94d8c981f3feae6e81c1" target="_blank" rel="noopener noreferrer">$397/mo — Standard ↗</a></div><div class="card"><h2 style="margin-top:0">If price is the only blocker</h2><blockquote class="talk">“Is pricing the only thing holding you back?”</blockquote><blockquote class="talk">“What monthly price would make this work for you? If I can get that approved, would you be ready to move forward today?”</blockquote><p>Get an exact number and commitment before contacting management. The following links are for approved discounts only.</p><div class="actions"><a class="btn" href="https://link.fastpaydirect.com/payment-link/6a26b99a71a0aa761e46387d" target="_blank" rel="noopener noreferrer">$297/mo — Discounted ↗</a> <a class="btn" href="https://link.fastpaydirect.com/payment-link/6a1824f4f4e3f699673a61d8" target="_blank" rel="noopener noreferrer">$197/mo — Minimum ↗</a></div></div><div class="card"><h2 style="margin-top:0">7-day free trial</h2><p>Offer a trial if the prospect likes the demo but is hesitant to commit.</p><blockquote class="talk">“If the only thing holding you back is wanting to see how it performs for your business, we can set it up and give you seven days to try it.”</blockquote><p>Trial begins when the receptionist goes live. Confirm the exact post-trial price, payment authorization, billing date and cancellation terms with Ace and the customer. Use only the approved trial enrollment/payment link from management; the standard payment links above charge according to their own terms and are not trial links.</p></div><div class="card"><h2 style="margin-top:0">End-of-year offer (through December 31, 2026)</h2><blockquote class="talk">“We have an end-of-year offer available through December 31. If it makes sense for your business, we can get you started while that offer is available.”</blockquote><p>Check current offer terms and the correct link with Ace before quoting. Do not invent discounts, guarantee extensions or use this line after the offer ends.</p></div><div class="card"><h2 style="margin-top:0">Other services</h2><p>Website or website + AI only when relevant; use approved offers.</p><a class="btn" href="https://link.fastpaydirect.com/payment-link/6aba461dc0e70c7fefb70ecb" target="_blank" rel="noopener noreferrer">Website — $297/mo ↗</a> <a class="btn" href="https://link.fastpaydirect.com/payment-link/6aba46fbc0e70c7fefb70ed2" target="_blank" rel="noopener noreferrer">Bundle — $497/mo ↗</a></div></section><section class="page" id="page-followup"><h1>Follow-Ups & Objections</h1><p class="lead">Keep follow-ups specific. Every interested prospect should have a next step.</p><div class="card"><h2 style="margin-top:0">Warm follow-up</h2><blockquote class="talk">“Hey [Name], it's [Your Name] with Summit Results. We spoke about getting your AI receptionist set up. I wanted to see where you're at with it. Did you have any questions, or are you ready to get started?”</blockquote><p>For assigned Georgia leads, review prior notes first. Ace may approve a local visit if phone follow-ups aren't working. Confirm the business and contact before going.</p></div><div class="card"><h2 style="margin-top:0">Common objections</h2><h3>Send me information</h3><blockquote class="talk">“Of course. Before I send it, would you be open to hearing a quick demo so you know what you're looking at?”</blockquote><h3>Not enough missed calls</h3><blockquote class="talk">“Out of curiosity, what's an average new customer worth?”</blockquote><p>Use their numbers: estimated monthly missed calls × realistic conversion rate × average ticket. Label it potential gross revenue, not a guarantee.</p><h3>I need to think about it</h3><blockquote class="talk">“Absolutely. Is there anything specific you're unsure about — the product, pricing, or something else?”</blockquote><h3>I don't want AI answering</h3><blockquote class="talk">“That's fair. Would you be open to hearing how it sounds first? We can have it answer just the calls you'd otherwise miss.”</blockquote><h3>Price / want to try first</h3><p>Confirm that the product fits. Use an approved discount or seven-day trial if appropriate.</p><button class="btn ghost" data-go="pricing">Pricing & trial options</button><h3>Need to talk with a partner</h3><blockquote class="talk">“No problem. Would it make sense to have them join a quick demo so we can answer both of your questions?”</blockquote></div><div class="card"><h2 style="margin-top:0">CRM follow-through</h2><ul><li>Use the correct disposition: No Answer, Not Interested, Call Back Later, Interested, or Closed. Respect requests not to call.</li><li>Write concise notes, record the next action/date, and follow up as agreed.</li><li>For a no-show, ask to reschedule; don't count a reschedule as a new qualified appointment.</li></ul></div></section><section class="page" id="page-activity"><div class="eyebrow">Daily accountability</div><h1>Daily Activity Report</h1><p class="lead">Submit this at the end of <strong>every working day</strong>, even if you fell below target. Be accurate and specific. The targets are 200 dials and 3 qualified appointments per full working day, plus 3 sales generated per week.</p>
+<div class="card"><form id="daily-activity-form" action="https://hook.us2.make.com/djxfc3u3s2tcgx5tiimv81t1uulr20mk" method="POST" target="activity-fallback-frame">
+<div class="report-grid"><label>Full name <input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Your full name"></label><label>Work date <input name="date" type="date" required></label>
+<label>Shift start <select name="shift_start" required><option value="" selected disabled>Select time</option><option value="00:00">12:00 AM</option><option value="00:30">12:30 AM</option><option value="01:00">1:00 AM</option><option value="01:30">1:30 AM</option><option value="02:00">2:00 AM</option><option value="02:30">2:30 AM</option><option value="03:00">3:00 AM</option><option value="03:30">3:30 AM</option><option value="04:00">4:00 AM</option><option value="04:30">4:30 AM</option><option value="05:00">5:00 AM</option><option value="05:30">5:30 AM</option><option value="06:00">6:00 AM</option><option value="06:30">6:30 AM</option><option value="07:00">7:00 AM</option><option value="07:30">7:30 AM</option><option value="08:00">8:00 AM</option><option value="08:30">8:30 AM</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option><option value="23:30">11:30 PM</option></select></label><label>Shift end <select name="shift_end" required><option value="" selected disabled>Select time</option><option value="00:00">12:00 AM</option><option value="00:30">12:30 AM</option><option value="01:00">1:00 AM</option><option value="01:30">1:30 AM</option><option value="02:00">2:00 AM</option><option value="02:30">2:30 AM</option><option value="03:00">3:00 AM</option><option value="03:30">3:30 AM</option><option value="04:00">4:00 AM</option><option value="04:30">4:30 AM</option><option value="05:00">5:00 AM</option><option value="05:30">5:30 AM</option><option value="06:00">6:00 AM</option><option value="06:30">6:30 AM</option><option value="07:00">7:00 AM</option><option value="07:30">7:30 AM</option><option value="08:00">8:00 AM</option><option value="08:30">8:30 AM</option><option value="09:00">9:00 AM</option><option value="09:30">9:30 AM</option><option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option><option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option><option value="12:00">12:00 PM</option><option value="12:30">12:30 PM</option><option value="13:00">1:00 PM</option><option value="13:30">1:30 PM</option><option value="14:00">2:00 PM</option><option value="14:30">2:30 PM</option><option value="15:00">3:00 PM</option><option value="15:30">3:30 PM</option><option value="16:00">4:00 PM</option><option value="16:30">4:30 PM</option><option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option><option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option><option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option><option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option><option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option><option value="22:00">10:00 PM</option><option value="22:30">10:30 PM</option><option value="23:00">11:00 PM</option><option value="23:30">11:30 PM</option></select></label>
+<label>Outbound calls made (minimum 200) <input name="calls" type="number" min="0" step="1" required placeholder="200"></label><label>Qualified appointments booked (minimum 3) <input name="appointments" type="number" min="0" step="1" required placeholder="3"></label><label>Sales generated (including team closes from your appointments) <input name="sales" type="number" min="0" step="1" required placeholder="0"></label></div>
+<div id="low-dials-reason-wrap" class="report-wide" hidden><label class="report-wide" for="low-dials-reason">Why did you make fewer than 200 dials today?<textarea id="low-dials-reason" name="below_target_reason" rows="3" maxlength="2000" placeholder="Explain what prevented you from reaching 200 calls."></textarea></label></div>
+<div id="low-appointments-reason-wrap" class="report-wide" hidden><label class="report-wide" for="low-appointments-reason">Why did you book fewer than 3 qualified appointments today?<textarea id="low-appointments-reason" name="below_appointments_target_reason" rows="3" maxlength="2000" placeholder="Explain what prevented you from booking 3 qualified appointments."></textarea></label></div>
+<p class="report-help">If your shift crosses midnight, enter the actual start and end times.</p>
+<label class="report-wide">Main objection you encountered<textarea name="main_objection" rows="3" required maxlength="2000" placeholder="What concern came up most, and how did you respond?"></textarea></label>
+<label class="report-wide">What did you do well today?<textarea name="did_well" rows="3" required maxlength="2000" placeholder="Be specific about calls, conversations, and follow-through."></textarea></label>
+<label class="report-wide">What do you want to improve?<textarea name="improve" rows="3" required maxlength="2000" placeholder="What will you do differently tomorrow?"></textarea></label>
+<div class="note"><strong>Before submitting:</strong> Check your numbers against your dialer and CRM. Count only appointments that meet every qualification criterion. Report actual results even below target. Submitting the form does not replace CRM updates.</div>
+<button class="btn" id="activity-submit" type="submit">Submit Daily Activity</button><p id="activity-status" role="status" aria-live="polite" class="report-status"></p></form><iframe name="activity-fallback-frame" title="Submission processing" hidden></iframe></div></section></main></div></div>
+<div class="report-confirm-overlay" id="report-confirm-overlay" hidden>
+  <div class="report-confirm-card" role="dialog" aria-modal="true" aria-labelledby="report-confirm-title" aria-describedby="report-confirm-description">
+    <div class="report-confirm-icon" aria-hidden="true">&#10003;</div>
+    <h2 id="report-confirm-title">Report submitted!</h2>
+    <p id="report-confirm-description">Your daily activity report has been sent.</p>
+    <button class="btn" type="button" id="report-confirm-close">Done</button>
+  </div>
+</div>
+<script>
+(function(){
+  var pages = ["home","scripts","close","booking","product","pricing","followup","activity"];
+  var sidebar = document.getElementById('sidebar');
+  var scrim   = document.getElementById('scrim');
+  var burger  = document.getElementById('burger');
+
+  function closeNav(){
+    sidebar.classList.remove('open');
+    scrim.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  function openNav(){
+    sidebar.classList.add('open');
+    scrim.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden';
+  }
+  burger.addEventListener('click', function(){
+    sidebar.classList.contains('open') ? closeNav() : openNav();
+  });
+  scrim.addEventListener('click', closeNav);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
+
+  function show(id, push){
+    if(pages.indexOf(id) === -1) id = 'home';
+    var i;
+    var ps = document.querySelectorAll('.page');
+    for(i=0;i<ps.length;i++) ps[i].classList.remove('active');
+    var target = document.getElementById('page-'+id);
+    if(target) target.classList.add('active');
+    if(id==='activity'){
+      var activityDayField=document.querySelector('#daily-activity-form [name="date"]');
+      if(activityDayField){
+        var nowDay=new Date();
+        activityDayField.value=new Date(nowDay.getTime()-nowDay.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      }
+    }
+
+    var links = document.querySelectorAll('#navlist .navlink');
+    for(i=0;i<links.length;i++){
+      links[i].classList.toggle('active', links[i].getAttribute('data-go') === id);
+    }
+    if(push !== false && location.hash !== '#'+id){ history.pushState(null,'','#'+id); }
+    closeNav();
+    window.scrollTo(0,0);
+    var c = document.getElementById('content');
+    if(c) c.scrollTop = 0;
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('[data-go]') : null;
+    if(!el) return;
+    e.preventDefault();
+    show(el.getAttribute('data-go'), true);
+  });
+
+  window.addEventListener('hashchange', function(){ show((location.hash||'#home').slice(1), false); });
+  window.addEventListener('popstate', function(){ show((location.hash||'#home').slice(1), false); });
+
+  var reportConfirm=document.getElementById('report-confirm-overlay');
+  var reportConfirmClose=document.getElementById('report-confirm-close');
+  var reportConfirmPreviousFocus=null;
+  function closeReportConfirmation(){
+    reportConfirm.hidden=true;
+    if(reportConfirmPreviousFocus&&reportConfirmPreviousFocus.focus)reportConfirmPreviousFocus.focus();
+  }
+  function showReportConfirmation(){
+    reportConfirmPreviousFocus=document.activeElement;
+    reportConfirm.hidden=false;
+    reportConfirmClose.focus();
+  }
+  reportConfirmClose.addEventListener('click',closeReportConfirmation);
+  reportConfirm.addEventListener('click',function(e){if(e.target===reportConfirm)closeReportConfirmation();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!reportConfirm.hidden)closeReportConfirmation();});
+
+  // End-of-day activity report. URL-encoded POST avoids a cross-origin preflight.
+  var activityForm=document.getElementById('daily-activity-form');
+  if(activityForm){
+    var activityDate=activityForm.elements.namedItem('date');
+    if(activityDate&&!activityDate.value){var now=new Date();var local=new Date(now.getTime()-now.getTimezoneOffset()*60000);activityDate.value=local.toISOString().slice(0,10);}
+    var dialCount=activityForm.elements.namedItem('calls');
+    var appointmentCount=activityForm.elements.namedItem('appointments');
+    var appointmentWrap=document.getElementById('low-appointments-reason-wrap');
+    var appointmentReason=document.getElementById('low-appointments-reason');
+    var belowTargetWrap=document.getElementById('low-dials-reason-wrap');
+    var belowTargetReason=document.getElementById('low-dials-reason');
+    function syncBelowTargetReason(){
+      var entered=dialCount.value.trim()!=='';
+      var below=entered&&dialCount.validity.valid&&Number(dialCount.value)<200;
+      belowTargetWrap.hidden=!below;
+      belowTargetReason.required=below;
+      belowTargetReason.disabled=!below;
+      if(!below)belowTargetReason.value='';
+      var belowAppointments=appointmentCount.value.trim()!==''&&appointmentCount.validity.valid&&Number(appointmentCount.value)<3;
+      appointmentWrap.hidden=!belowAppointments;
+      appointmentReason.required=belowAppointments;
+      appointmentReason.disabled=!belowAppointments;
+      if(!belowAppointments)appointmentReason.value='';
+    }
+    // Respond after entry is completed, not while each digit is typed.
+    dialCount.addEventListener('blur',syncBelowTargetReason);
+    dialCount.addEventListener('change',syncBelowTargetReason);
+    appointmentCount.addEventListener('blur',syncBelowTargetReason);
+    appointmentCount.addEventListener('change',syncBelowTargetReason);
+    appointmentCount.addEventListener('input',syncBelowTargetReason);
+    syncBelowTargetReason();
+    activityForm.addEventListener('submit',async function(e){
+      e.preventDefault();
+      syncBelowTargetReason();
+      if(!activityForm.reportValidity())return;
+      var submit=document.getElementById('activity-submit'),status=document.getElementById('activity-status');
+      var start=activityForm.elements.namedItem('shift_start').value,end=activityForm.elements.namedItem('shift_end').value;
+      var formData=new FormData(activityForm);
+      var params=new URLSearchParams();
+      formData.forEach(function(value,key){params.append(key,String(value));});
+      params.append('hours_worked',start+' to '+end);
+      params.append('submitted_at',new Date().toISOString());
+      params.append('daily_dial_target','200');
+      params.append('daily_qualified_appointments_target','3');
+      params.append('weekly_sales_target','3');
+      submit.disabled=true;submit.textContent='Submitting…';status.textContent='Sending report…';status.className='report-status';
+      try{
+        await fetch('https://hook.us2.make.com/djxfc3u3s2tcgx5tiimv81t1uulr20mk',{method:'POST',mode:'no-cors',body:params});
+        status.textContent='';
+        showReportConfirmation();
+        status.className='report-status success';
+        activityForm.reset();
+        syncBelowTargetReason();
+        if(activityDate){var d=new Date();activityDate.value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+      }catch(err){
+        status.textContent='Could not submit your report. Please try again.';
+        status.className='report-status error';
+      }finally{submit.disabled=false;submit.textContent='Submit Daily Activity';}
+    });
+  }
+
+
+
+  show((location.hash||'#home').slice(1), false);
+})();
+</script>
+</body>
+</html>
